@@ -1,3 +1,5 @@
+name: lab-10
+
 services:
   api:
     build: .

@@ -27,6 +27,14 @@ jobs:
           curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 http://localhost:5000/api/health
           echo
           curl --fail --silent --show-error http://localhost:5000/courses
+      - name: Run the API image on its own with docker run
+        run: |
+          docker compose stop api
+          docker run -d --name api -p 5000:5000 --network lab-10_default -e MONGO_URI=mongodb://mongo:27017 course-api
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 http://localhost:5000/api/health
+          echo
+          docker ps
+          docker logs api
       - name: Container logs
         if: always()
         run: docker compose logs api
