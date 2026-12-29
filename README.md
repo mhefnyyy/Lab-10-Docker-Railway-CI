@@ -1,6 +1,8 @@
 # Course Management API: Docker, Railway and CI/CD
 
-The Express and MongoDB course API from Lab 9, now packaged with **Docker**, tested by **GitHub Actions** and set up to deploy on **Railway**.
+The Express and MongoDB course API from Lab 9, now packaged with **Docker**, tested by **GitHub Actions** and deployed on **Railway**.
+
+**Live:** https://lab-10-docker-railway-ci-production.up.railway.app
 
 CSE343 Web Development, Lab 10, Ain Shams University. By Marwan Hefny.
 
@@ -47,7 +49,7 @@ npm install
 npm test
 ```
 
-`app.test.js` checks that `GET /api/health` returns 200 and `{ "status": "ok" }`. On every push and pull request to `main`, `.github/workflows/ci.yml` runs the test, builds the Docker image, then starts the API with MongoDB and requests it. With **Wait for CI** turned on in Railway, a failed run stops the deployment.
+`app.test.js` checks that `GET /api/health` returns 200 and `{ "status": "ok" }`. On every push and pull request to `main`, `.github/workflows/ci.yml` runs the test, builds the Docker image, starts the API with MongoDB, and checks it with both `docker compose` and `docker run`. If **Wait for CI** is turned on in Railway, a failed run stops the deployment.
 
 ## Endpoints
 
